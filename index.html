@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZERO ENERGY — PPLUL Demo</title>
+<meta name="description" content="PPLUL demo: rolling push/pull/legs/upper/lower cycle, calorie tracker with earned workout calories. Data stays on this device.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ZERO">
+<link rel="preload" href="fonts/BebasNeue-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="anim.css">
+<link rel="stylesheet" href="xp.css">
+<link rel="stylesheet" href="photos.css">
+<script>/* photo demo modes never write storage (physique photos are IndexedDB-only; demo uses memory) */if(/[?&]demo=photo/.test(location.search)){try{Storage.prototype.setItem=function(){}}catch(e){}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <img class="mark" src="icons/icon-192.png" width="36" height="36" alt="" aria-hidden="true">
+    <div><b>ZERO ENERGY</b><small>PPLUL demo · mockup</small></div>
+  </div>
+  <div class="top-r">
+    <div class="streak" id="streakChip" aria-live="polite"></div>
+    <button class="icon-btn" id="openSettings" aria-label="Settings and demo data">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm8-3.5-.1-1.3 2-1.6-2-3.4-2.4 1a8 8 0 0 0-2.2-1.3L15 3h-4l-.4 2.4a8 8 0 0 0-2.2 1.3l-2.4-1-2 3.4 2 1.6L6 12l.1 1.3-2 1.6 2 3.4 2.4-1a8 8 0 0 0 2.2 1.3L11 21h4l.4-2.4a8 8 0 0 0 2.2-1.3l2.4 1 2-3.4-2-1.6.1-1.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="tabs" aria-label="Main">
+  <button data-tab="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Train</span></button>
+  <button data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 9 11l4 4 8-10M15 5h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Progress</span></button>
+  <button data-tab="body"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M8 8h8v11a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8Zm4-5c1.5 0 3 1 3 3H9c0-2 1.5-3 3-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Nutrition</span></button>
+  <button data-tab="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.500 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Schedule</span></button>
+  <button data-tab="system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7.5v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.4" fill="currentColor"/></svg><span>System</span></button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <form method="dialog" class="sheet" id="settingsForm">
+    <h2 id="setTitle">DEMO CONTROLS</h2>
+    <p class="mute">This is a demo build. Everything is stored in this browser only (localStorage; physique photos in IndexedDB). Nothing is sent anywhere.</p>
+    <button type="button" class="btn ghost" id="resetDemo">Load sample data</button>
+    <p class="mute small">Loads a 10-week sample training and nutrition history so charts have something to show. Replaces your current log.</p>
+    <button type="button" class="btn ghost" id="clearAll">Start fresh (empty log)</button>
+    <p class="mute small">The inspiration photo on the Train screen is stored in this browser only. Resetting demo data does not remove it.</p>
+    <h3>NUTRITION GOALS</h3>
+    <p class="mute small">Calorie goal is an editable estimate for a lean, athletic recomp at 188 lb, 6'1", active 17-year-old athlete. Defaults: 2,300 base kcal per day (workouts add 75% of their burn) and 180–190 g protein.</p>
+    <div class="goal-field">
+      <label for="kcalGoal">Base daily calories (kcal)</label>
+      <input id="kcalGoal" class="in wide" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Base daily calories in kilocalories" value="2300">
+    </div>
+    <div class="goal-field">
+      <label for="proteinGoal">Daily protein minimum (g)</label>
+      <input id="proteinGoal" class="in wide" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Daily protein minimum in grams" value="180">
+    </div>
+    <div class="goal-field">
+      <label for="bwDefault">Default bodyweight (lb)</label>
+      <input id="bwDefault" class="in wide" inputmode="decimal" enterkeyhint="done" autocomplete="off" aria-label="Default bodyweight in pounds, used for build targets until you log a weigh-in" value="188">
+    </div>
+    <p class="mute small">Used for build targets (× bodyweight) until you log a weigh-in on the Nutrition tab.</p>
+    <button type="submit" class="btn" id="saveGoals">Save goals</button>
+    <h3>ADD TO HOME SCREEN</h3>
+    <ol class="mute small">
+      <li>Open this page in <b>Safari</b> on iPhone.</li>
+      <li>Tap <b>Share</b> (square with arrow), then <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. It opens full screen like an app.</li>
+    </ol>
+    <button type="button" class="btn" id="closeSettings" value="close">Close</button>
+  </form>
+</dialog>
+
+<noscript><p style="padding:2rem">ZERO ENERGY needs JavaScript.</p></noscript>
+<div id="scanRoot"></div>
+<script src="vendor/html5-qrcode.min.js" defer></script>
+<script src="class-icons.js" defer></script>
+<script src="system.js" defer></script>
+<script src="build.js" defer></script>
+<script src="app.js" defer></script>
+<script src="anim.js" defer></script>
+<script src="xpui.js" defer></script>
+<script src="photos.js" defer></script>
+</body>
+</html>
