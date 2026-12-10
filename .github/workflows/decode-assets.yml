@@ -1,0 +1,40 @@
+name: Decode binary assets
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode base64 assets
+        run: |
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          root = Path('assets-b64')
+          for p in sorted(root.rglob('*.b64')):
+              rel = p.relative_to(root)
+              out = Path(*(rel.parts[:-1] + (rel.name[:-4],)))
+              out.parent.mkdir(parents=True, exist_ok=True)
+              data = base64.b64decode(p.read_text())
+              if not out.exists() or out.read_bytes() != data:
+                  out.write_bytes(data)
+                  print('wrote', out, len(data))
+              else:
+                  print('ok', out)
+          PY
+      - name: Commit decoded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons fonts art
+          if git diff --cached --quiet; then
+            echo "No binary changes"
+          else
+            git commit -m "Add decoded binary assets for GitHub Pages"
+            git push
+          fi
