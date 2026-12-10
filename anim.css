@@ -1,0 +1,61 @@
+/* ZERO ENERGY — level-up animations. transform/opacity only; canvas for particles. */
+.sys-scrim.lu-hold{opacity:0;pointer-events:none}
+.sys .lu-big{font-size:54px;letter-spacing:.06em;margin:6px 0 4px;white-space:nowrap}
+@media (max-width:370px){.sys .lu-big{font-size:46px}}
+.sys .lu-big .ch{display:inline-block;white-space:pre}
+.sys .lu-caret{display:inline-block;width:0;height:.78em;position:relative;vertical-align:-.04em}
+.sys .lu-caret:after{content:"";position:absolute;left:1px;top:0;bottom:0;width:4px;background:#d9c8ff;box-shadow:0 0 10px #7C3AED,0 0 18px #7C3AED}
+.sys .lvl{position:relative}
+.sys .lvl em{font-size:38px}
+.sys .lu-odo{position:relative;z-index:1;display:inline-block;overflow:hidden;height:1em;font:38px/1 var(--disp);vertical-align:-3px;margin:0 8px;letter-spacing:.08em;color:#fff;text-align:center}
+.sys .lu-odo>span{display:block;height:1em;font:inherit;letter-spacing:inherit;margin:0;color:#fff;font-style:normal}
+.sys .lu-fx{position:absolute;pointer-events:none;border-radius:50%;left:0;top:0;opacity:0;z-index:0}
+.sys .lu-fx.g{background:radial-gradient(circle,rgba(255,255,255,.7) 0,rgba(183,156,255,.7) 22%,rgba(124,58,237,.45) 46%,rgba(124,58,237,0) 70%)}
+.sys .lu-fx.r{border:2px solid #cdb6ff;box-shadow:0 0 14px #7C3AED,inset 0 0 12px #7C3AED}
+/* boot frame: 8 half-edges drawn from the corners */
+.sys .lu-frame,.sys .lu-glow,.sys .lu-bg{position:absolute;pointer-events:none}
+.sys .lu-frame{inset:-1.5px}
+.sys .lu-frame i{position:absolute;background:linear-gradient(var(--d),#7C3AED,#d9e6ff);box-shadow:0 0 10px 1px rgba(124,58,237,.9),0 0 22px 2px rgba(124,58,237,.5)}
+.sys .lu-frame i.h{height:2px;width:50%}
+.sys .lu-frame i.v{width:2px;height:50%}
+.sys .lu-glow{inset:-1.5px;border:1.5px solid #86b4ff;border-radius:4px;box-shadow:0 0 0 1px rgba(124,58,237,.75),0 0 18px 2px rgba(110,160,255,.55),0 0 54px 8px rgba(124,58,237,.42),inset 0 0 30px rgba(90,125,255,.16);opacity:0}
+.sys .lu-bg{inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,13,38,.96),rgba(5,7,22,.97));border-radius:4px;opacity:0}
+.sys.lu-run{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sys.lu-run:before,.sys.lu-run:after{opacity:0}
+/* XP bar (new) */
+.sys .lu-xp{margin:2px 0 12px}
+.sys .lu-xp .t{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;letter-spacing:.1em;color:#b9c8f5}
+.sys .lu-xp .t b{color:#fff;font-weight:700;letter-spacing:.04em}
+.sys .lu-xp .t b i{font-style:normal;color:#8fa4d6;font-weight:400}
+.sys .lu-bar{position:relative;height:9px;margin-top:5px;background:rgba(120,150,255,.14);border:1px solid rgba(140,170,255,.5)}
+.sys .lu-bar u{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(1);background:linear-gradient(90deg,#7C3AED,#5aa8ff);box-shadow:0 0 10px rgba(110,170,255,.9);will-change:transform}
+.sys .lu-bar s{position:absolute;inset:-3px;background:#fff;opacity:0;box-shadow:0 0 18px 4px #b79cff}
+.sys .lu-bar .lu-fx{width:46px;height:46px;left:auto;top:50%;right:-23px;margin-top:-23px}
+.sys .lu-evo{position:relative;width:96px;height:96px;margin:0 auto}
+.sys .lu-evo img{position:relative;z-index:1}
+.sys .lu-evo canvas{position:absolute;left:50%;top:50%;width:300px;height:240px;margin:-120px 0 0 -150px;pointer-events:none;z-index:2}
+/* rank-up takeover */
+.lu-take{position:fixed;inset:0;z-index:420;background:#05030f;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0 20px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;touch-action:manipulation}
+.lu-take>*{position:relative;z-index:2}
+.lu-take canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.lu-take .lu-vig{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 42%,rgba(124,58,237,.38) 0,rgba(60,20,140,.18) 38%,rgba(0,0,0,0) 70%)}
+.lu-take .lu-scan{position:absolute;inset:0;z-index:1;opacity:.5;background:repeating-linear-gradient(0deg,rgba(150,185,255,.05) 0 1px,transparent 1px 4px)}
+.lu-take .tk-top{font-size:13px;letter-spacing:.42em;font-weight:700;color:#cfe0ff;text-shadow:0 0 10px #7C3AED,0 0 18px #7C3AED;margin-bottom:6px;white-space:nowrap;padding-left:.42em}
+.lu-take .tk-line{width:230px;height:2px;background:linear-gradient(90deg,transparent,#b79cff,transparent);box-shadow:0 0 10px #7C3AED;margin-bottom:6px}
+.lu-take .tk-rank{position:relative;width:260px;height:230px;display:grid;place-items:center}
+.lu-take .tk-rank span{grid-area:1/1;font:236px/1 var(--disp);letter-spacing:.02em;display:block;will-change:transform,opacity}
+.lu-take .tk-new{color:#fff;text-shadow:0 0 18px #cdb6ff,0 0 44px #7C3AED,0 0 90px #7C3AED;background:linear-gradient(180deg,#fff 25%,#d8c6ff 62%,#8b5cf6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(124,58,237,.9))}
+.lu-take .tk-old{color:transparent;-webkit-text-stroke:2px rgba(183,156,255,.55)}
+.lu-take .tk-rank .lu-fx{width:150px;height:150px;left:50%;top:50%;margin:-75px 0 0 -75px;z-index:0}
+.lu-take .tk-icon{width:104px;height:104px;margin-top:2px}
+.lu-take .tk-icon img{width:104px;height:104px;border-radius:16px;object-fit:cover;display:block;background:#05050c;box-shadow:0 0 0 1px rgba(183,156,255,.8),0 0 28px rgba(124,58,237,.95)}
+.lu-take .tk-title{margin-top:16px;font-size:14px;font-weight:700;letter-spacing:.2em;text-shadow:0 0 10px #7C3AED;text-align:center}
+.lu-take .tk-lv{margin-top:6px;font-size:12px;letter-spacing:.2em;color:#8fd0ff;text-shadow:0 0 8px rgba(120,190,255,.8)}
+.lu-take .tk-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0;pointer-events:none}
+.sr-only-lu{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* demo bar */
+.lu-demobar{position:fixed;left:0;right:0;bottom:0;z-index:250;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#0b0820;border-top:1px solid #7C3AED}
+.lu-demobar b{color:#b79cff;font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.14em;align-self:center;margin-right:2px}
+.lu-demobar button{flex:1;background:#7C3AED;color:#fff;border:0;border-radius:4px;font:700 11px ui-monospace,Menlo,monospace;letter-spacing:.1em;padding:10px 4px}
+.sys .lu-odo>span>span{display:block;height:1em;font:inherit;letter-spacing:inherit;color:#fff}
+.sys .lu-xp .lu-xl{transform-origin:0 50%}
